@@ -222,6 +222,7 @@
             this.guna2Button1.Size = new System.Drawing.Size(170, 54);
             this.guna2Button1.TabIndex = 3;
             this.guna2Button1.Text = "Send";
+            this.guna2Button1.Click += new System.EventHandler(this.btnSend_Click);
             // 
             // Form1
             // 

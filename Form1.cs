@@ -46,7 +46,7 @@ namespace P___G_Grid_Game
 
 
 
-        //[EN]
+        /*[EN]
         //To prevent overlapping and clustering, only predefined X points are allowed and selected randomly
         //------------------------------
         //[TR]
@@ -55,7 +55,7 @@ namespace P___G_Grid_Game
         //koordinatlarını ayrı ayrı listeye ekledim. Listeye koordinatları hiçbir şekilde çakışmayacak formatta hesaplayarak ekledim. Sonra
         //program o koordinatlardan rastgele bir X ve rastgele bir Y sayısı seçip oraya box yerleştirdi. Ama sonra fark ettim ki Y
         //koordinatları rastgele seçilse de neredeyse hiç üst üste gelmiyor. Bu yüzden sadece X koordinatlarını ben belirledim.
-
+        */
         List<int> Xs = new List<int> { 1, 29, 57, 85, 113, 141, 169, 197, 225, 253, 281, 309, 337,
             365, 393, 421, 449, 477, 505, 533, 561, 589, 617, 645, 673, 701, 729, 757, 785, 813, 841,
             869, 897, 925, 953, 981, 1009, 1037, 1065, 1093, 1110 };
@@ -94,19 +94,20 @@ namespace P___G_Grid_Game
         //Create a single checkbox
         Guna2CustomCheckBox createCheckbox()
         {
-            Guna2CustomCheckBox rb = new Guna2CustomCheckBox();
+            Guna2CustomCheckBox cb = new Guna2CustomCheckBox();
 
             //----Create checkboxes------
-            rb.CheckedState.FillColor = System.Drawing.Color.White;
-            rb.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(64, 0, 0);
-            rb.AutoSize = false;
-            rb.Size = new System.Drawing.Size(22, 22);
+            cb.CheckedState.FillColor = System.Drawing.Color.White;
+            cb.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(64, 0, 0);
+            cb.AutoSize = false;
+            cb.Size = new System.Drawing.Size(22, 22);
+            cb.Tag = "x";
             //---------------------------------
 
 
-            rb.Location = new Point(getXPoint(), getYPoint());
+            cb.Location = new Point(getXPoint(), getYPoint());
 
-            return rb;
+            return cb;
         }
 
         //[EN]
@@ -136,7 +137,7 @@ namespace P___G_Grid_Game
             //[TR]
             //Seçilen box'lar daha sonra kullanacağımız için onları listeye ekledim.
 
-            public List<Guna2CustomCheckBox> SelectedCheckboxes;
+           public  int selectedBoxNumber;
             public byte counter;
 
         }
@@ -155,14 +156,16 @@ namespace P___G_Grid_Game
             if (pnlCheckBoxes.Controls.Count > 0)
             {
                 Guna2CustomCheckBox cb = (Guna2CustomCheckBox)pnlCheckBoxes.Controls[Random(0, pnlCheckBoxes.Controls.Count)];
-
-                while (gameInfo.SelectedCheckboxes.Contains(cb))
+                //tag - ok
+                while (cb.Tag.ToString()=="A")
                 {
 
                     cb = (Guna2CustomCheckBox)pnlCheckBoxes.Controls[Random(0, pnlCheckBoxes.Controls.Count)];
                 }
                 cb.Checked = true;
-                gameInfo.SelectedCheckboxes.Add(cb);
+                cb.Tag = "A";
+                //tag - ok
+                gameInfo.selectedBoxNumber++;
                 return cb;
             }
             return null;
@@ -171,7 +174,7 @@ namespace P___G_Grid_Game
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            gameInfo.SelectedCheckboxes = new List<Guna2CustomCheckBox>();
+            gameInfo.selectedBoxNumber = 0;
             gameInfo.counter = 0;
             pnlCheckBoxes.Enabled = false;
             placeCreatedCheckbox();
@@ -189,9 +192,17 @@ namespace P___G_Grid_Game
         //Bir box seçildi. Daha sonra bir sonraki seçilmeden önceki unselect yapılmalı. Bu fonksiyon o işlevi görür.
         void unselectBoxes()
         {
-            foreach (Guna2CustomCheckBox item in gameInfo.SelectedCheckboxes)
+            Guna2CustomCheckBox cb;
+
+            foreach (Control item in pnlCheckBoxes.Controls)
             {
-                item.Checked = false;
+                cb = (Guna2CustomCheckBox)item;
+
+                if (cb.Checked)
+                {
+                    cb.Checked = false;
+                }
+               
             }
         }
 
@@ -216,11 +227,11 @@ namespace P___G_Grid_Game
             //[TR]
             //Eğer 3 buton seçilmişse seçme işlemini durdur*/
           
-            if (gameInfo.SelectedCheckboxes.Count == 3)
+            if (gameInfo.selectedBoxNumber == 3)
             {
-                timer2.Stop();
-                guna2ProgressBar1.Value = 0;
+                timer2.Stop(); 
                 timer1.Stop();
+                pnlCheckBoxes.Enabled = true;
                 return;
             }
             selectRandomCheckbox();
@@ -280,6 +291,18 @@ namespace P___G_Grid_Game
             //Timer1 durduğu için image unselect erken duruyor. Bu yüzden burada bu fonksyion çağırdık. Bu fonksiyonu commant out yapınca istediğimi anlarsın.
             unselectBoxes();
             timer1.Start();
+
+        }
+
+
+        //_______________________________________________
+
+        //Adım adım gidelim. 
+        //1) Önce seçilen box'lar ile sonradan seçilen box'lar uyuşuyor mu kontol edeim.
+        //RUn esnasında seçilenin tag'i A sonradan tahmin için seçilnelerin TAG'ı B olabilir
+
+        private void btnSend_Click(object sender, EventArgs e)
+        {
 
         }
     }
