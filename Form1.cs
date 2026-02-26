@@ -92,6 +92,23 @@ namespace P___G_Grid_Game
         //[TR]
         //İstediğim formatta bir box üret
         //Create a single checkbox
+
+
+        //______________________________********************____________________________________________
+       
+        private void CheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            Guna2CustomCheckBox cb =  (Guna2CustomCheckBox)sender;
+            if (cb.Checked & gameInfo.allowUserToCheck)
+            {
+                gameInfo.userSelectedBoxNumber++;
+                if (gameInfo.userSelectedBoxNumber!=Convert.ToInt32(cb.Tag))
+                {
+                    gameInfo.checkingBoxesResult = false;
+                }
+            }
+
+        }
         Guna2CustomCheckBox createCheckbox()
         {
             Guna2CustomCheckBox cb = new Guna2CustomCheckBox();
@@ -101,7 +118,8 @@ namespace P___G_Grid_Game
             cb.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(64, 0, 0);
             cb.AutoSize = false;
             cb.Size = new System.Drawing.Size(22, 22);
-            cb.Tag = "x";
+            cb.Tag = 0;
+            cb.CheckedChanged += CheckBox_CheckedChanged;
             //---------------------------------
 
 
@@ -137,8 +155,13 @@ namespace P___G_Grid_Game
             //[TR]
             //Seçilen box'lar daha sonra kullanacağımız için onları listeye ekledim.
 
-           public  int selectedBoxNumber;
+            public  byte RandomSelectedBoxNumber;
             public byte counter;
+            public bool allowUserToCheck;
+            public byte userSelectedBoxNumber;
+            public bool checkingBoxesResult;
+
+
 
         }
 
@@ -156,16 +179,17 @@ namespace P___G_Grid_Game
             if (pnlCheckBoxes.Controls.Count > 0)
             {
                 Guna2CustomCheckBox cb = (Guna2CustomCheckBox)pnlCheckBoxes.Controls[Random(0, pnlCheckBoxes.Controls.Count)];
-                //tag - ok
-                while (cb.Tag.ToString()=="A")
+                while (Convert.ToInt32(cb.Tag)!=0)
                 {
 
                     cb = (Guna2CustomCheckBox)pnlCheckBoxes.Controls[Random(0, pnlCheckBoxes.Controls.Count)];
                 }
+                gameInfo.RandomSelectedBoxNumber++;
+                
+                cb.Tag = gameInfo.RandomSelectedBoxNumber ;
                 cb.Checked = true;
-                cb.Tag = "A";
-                //tag - ok
-                gameInfo.selectedBoxNumber++;
+        
+                
                 return cb;
             }
             return null;
@@ -174,9 +198,11 @@ namespace P___G_Grid_Game
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            gameInfo.selectedBoxNumber = 0;
+            gameInfo.RandomSelectedBoxNumber = 0;
             gameInfo.counter = 0;
+            gameInfo.allowUserToCheck = false;
             pnlCheckBoxes.Enabled = false;
+            gameInfo.checkingBoxesResult = true;
             placeCreatedCheckbox();
             timer1.Start();
 
@@ -227,11 +253,15 @@ namespace P___G_Grid_Game
             //[TR]
             //Eğer 3 buton seçilmişse seçme işlemini durdur*/
           
-            if (gameInfo.selectedBoxNumber == 3)
+            if (gameInfo.RandomSelectedBoxNumber == 3)
             {
                 timer2.Stop(); 
                 timer1.Stop();
+                // gameInfo.RandomSelectedBoxNumber = 0;
+                gameInfo.allowUserToCheck = true;
+                label1.Visible = true;
                 pnlCheckBoxes.Enabled = true;
+                guna2Button1.Visible = true;
                 return;
             }
             selectRandomCheckbox();
@@ -250,7 +280,7 @@ namespace P___G_Grid_Game
             if (imageList1.Images.Count != 0)
             {
                 byte imageIndex = (byte)Random(0, imageList1.Images.Count);
-                btnImage.BackgroundImage = imageList1.Images[imageIndex];
+                pictureBox1.Image = imageList1.Images[imageIndex];
                 imageList1.Images.RemoveAt(imageIndex);
             }
             else
@@ -263,7 +293,8 @@ namespace P___G_Grid_Game
         }
 
 
-    
+        //Rasgele seçme işlemi bittiğinde yani kullanıcını seçme vasılına geçtiğinde bu ayarlar yapılacak
+
 
 
         private void timer2_Tick(object sender, EventArgs e)
@@ -273,12 +304,12 @@ namespace P___G_Grid_Game
 
             if (gameInfo.counter == guna2ProgressBar1.Maximum)
             {
+
                 gameInfo.counter = 0;
                 guna2ProgressBar1.Value = 0;
                 pnlImages.Visible = true;
                 selectRandomImage();
                 timer2.Stop();
-           
             }
         }
 
@@ -291,6 +322,10 @@ namespace P___G_Grid_Game
             //Timer1 durduğu için image unselect erken duruyor. Bu yüzden burada bu fonksyion çağırdık. Bu fonksiyonu commant out yapınca istediğimi anlarsın.
             unselectBoxes();
             timer1.Start();
+            if (pictureBox1.Image.)
+            {
+
+            }
 
         }
 
@@ -303,7 +338,16 @@ namespace P___G_Grid_Game
 
         private void btnSend_Click(object sender, EventArgs e)
         {
-
+            if (gameInfo.checkingBoxesResult)
+            {
+                MessageBox.Show("Successfully");
+            }
+            else
+            {
+                MessageBox.Show("Lose");
+            }
         }
+
+
     }
 }

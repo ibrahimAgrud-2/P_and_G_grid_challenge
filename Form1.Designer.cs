@@ -38,14 +38,16 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
             this.guna2ProgressBar1 = new Guna.UI2.WinForms.Guna2ProgressBar();
-            this.btnImage = new System.Windows.Forms.Button();
             this.imageList1 = new System.Windows.Forms.ImageList(this.components);
-            this.pnlImages = new System.Windows.Forms.Panel();
-            this.BtnNo = new Guna.UI2.WinForms.Guna2Button();
-            this.btnYes = new Guna.UI2.WinForms.Guna2Button();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
+            this.btnYes = new Guna.UI2.WinForms.Guna2Button();
+            this.BtnNo = new Guna.UI2.WinForms.Guna2Button();
+            this.pnlImages = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             this.pnlImages.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel2
@@ -54,9 +56,9 @@
             this.panel2.Controls.Add(this.btnHelp);
             this.panel2.Controls.Add(this.btnClose);
             this.panel2.Controls.Add(this.label2);
-            this.panel2.Location = new System.Drawing.Point(15, 12);
+            this.panel2.Location = new System.Drawing.Point(-1, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1135, 47);
+            this.panel2.Size = new System.Drawing.Size(1162, 47);
             this.panel2.TabIndex = 8;
             // 
             // btnHelp
@@ -68,7 +70,7 @@
             this.btnHelp.FillColor = System.Drawing.Color.White;
             this.btnHelp.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnHelp.ForeColor = System.Drawing.Color.MediumVioletRed;
-            this.btnHelp.Location = new System.Drawing.Point(1021, 7);
+            this.btnHelp.Location = new System.Drawing.Point(1081, 6);
             this.btnHelp.Name = "btnHelp";
             this.btnHelp.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.btnHelp.Size = new System.Drawing.Size(31, 32);
@@ -85,7 +87,7 @@
             this.btnClose.FillColor = System.Drawing.Color.White;
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.MediumVioletRed;
-            this.btnClose.Location = new System.Drawing.Point(1086, 7);
+            this.btnClose.Location = new System.Drawing.Point(1120, 5);
             this.btnClose.Name = "btnClose";
             this.btnClose.ShadowDecoration.Mode = Guna.UI2.WinForms.Enums.ShadowMode.Circle;
             this.btnClose.Size = new System.Drawing.Size(31, 32);
@@ -106,7 +108,7 @@
             // pnlCheckBoxes
             // 
             this.pnlCheckBoxes.BackColor = System.Drawing.Color.DeepSkyBlue;
-            this.pnlCheckBoxes.Location = new System.Drawing.Point(-1, 120);
+            this.pnlCheckBoxes.Location = new System.Drawing.Point(-1, 149);
             this.pnlCheckBoxes.Name = "pnlCheckBoxes";
             this.pnlCheckBoxes.Size = new System.Drawing.Size(1162, 446);
             this.pnlCheckBoxes.TabIndex = 3;
@@ -123,7 +125,7 @@
             // 
             // guna2ProgressBar1
             // 
-            this.guna2ProgressBar1.Location = new System.Drawing.Point(12, 77);
+            this.guna2ProgressBar1.Location = new System.Drawing.Point(-1, 55);
             this.guna2ProgressBar1.Maximum = 50;
             this.guna2ProgressBar1.Name = "guna2ProgressBar1";
             this.guna2ProgressBar1.ProgressColor = System.Drawing.Color.DeepSkyBlue;
@@ -132,16 +134,6 @@
             this.guna2ProgressBar1.TabIndex = 9;
             this.guna2ProgressBar1.Text = "guna2ProgressBar1";
             this.guna2ProgressBar1.TextRenderingHint = System.Drawing.Text.TextRenderingHint.SystemDefault;
-            // 
-            // btnImage
-            // 
-            this.btnImage.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnImage.ImageList = this.imageList1;
-            this.btnImage.Location = new System.Drawing.Point(246, 21);
-            this.btnImage.Name = "btnImage";
-            this.btnImage.Size = new System.Drawing.Size(635, 302);
-            this.btnImage.TabIndex = 2;
-            this.btnImage.UseVisualStyleBackColor = true;
             // 
             // imageList1
             // 
@@ -158,17 +150,42 @@
             this.imageList1.Images.SetKeyName(8, "1");
             this.imageList1.Images.SetKeyName(9, "1");
             // 
-            // pnlImages
+            // guna2Button1
             // 
-            this.pnlImages.BackColor = System.Drawing.Color.DeepSkyBlue;
-            this.pnlImages.Controls.Add(this.btnImage);
-            this.pnlImages.Controls.Add(this.BtnNo);
-            this.pnlImages.Controls.Add(this.btnYes);
-            this.pnlImages.Location = new System.Drawing.Point(-1, 123);
-            this.pnlImages.Name = "pnlImages";
-            this.pnlImages.Size = new System.Drawing.Size(1162, 443);
-            this.pnlImages.TabIndex = 4;
-            this.pnlImages.Visible = false;
+            this.guna2Button1.BackColor = System.Drawing.Color.Transparent;
+            this.guna2Button1.BorderRadius = 10;
+            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.guna2Button1.FillColor = System.Drawing.Color.MediumVioletRed;
+            this.guna2Button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
+            this.guna2Button1.ForeColor = System.Drawing.Color.White;
+            this.guna2Button1.Location = new System.Drawing.Point(446, 624);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.Size = new System.Drawing.Size(170, 54);
+            this.guna2Button1.TabIndex = 3;
+            this.guna2Button1.Text = "Send";
+            this.guna2Button1.Visible = false;
+            this.guna2Button1.Click += new System.EventHandler(this.btnSend_Click);
+            // 
+            // btnYes
+            // 
+            this.btnYes.BackColor = System.Drawing.Color.Transparent;
+            this.btnYes.BorderRadius = 10;
+            this.btnYes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnYes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnYes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnYes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnYes.FillColor = System.Drawing.Color.MediumVioletRed;
+            this.btnYes.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
+            this.btnYes.ForeColor = System.Drawing.Color.White;
+            this.btnYes.Location = new System.Drawing.Point(335, 346);
+            this.btnYes.Name = "btnYes";
+            this.btnYes.Size = new System.Drawing.Size(170, 54);
+            this.btnYes.TabIndex = 0;
+            this.btnYes.Text = "Yes";
+            this.btnYes.Click += new System.EventHandler(this.btnYes_Click);
             // 
             // BtnNo
             // 
@@ -188,47 +205,46 @@
             this.BtnNo.Text = "No";
             this.BtnNo.Click += new System.EventHandler(this.btnYes_Click);
             // 
-            // btnYes
+            // pnlImages
             // 
-            this.btnYes.BackColor = System.Drawing.Color.Transparent;
-            this.btnYes.BorderRadius = 10;
-            this.btnYes.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnYes.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnYes.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnYes.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnYes.FillColor = System.Drawing.Color.MediumVioletRed;
-            this.btnYes.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
-            this.btnYes.ForeColor = System.Drawing.Color.White;
-            this.btnYes.Location = new System.Drawing.Point(332, 346);
-            this.btnYes.Name = "btnYes";
-            this.btnYes.Size = new System.Drawing.Size(170, 54);
-            this.btnYes.TabIndex = 0;
-            this.btnYes.Text = "Yes";
-            this.btnYes.Click += new System.EventHandler(this.btnYes_Click);
+            this.pnlImages.BackColor = System.Drawing.Color.DeepSkyBlue;
+            this.pnlImages.Controls.Add(this.pictureBox1);
+            this.pnlImages.Controls.Add(this.BtnNo);
+            this.pnlImages.Controls.Add(this.btnYes);
+            this.pnlImages.Location = new System.Drawing.Point(-1, 152);
+            this.pnlImages.Name = "pnlImages";
+            this.pnlImages.Size = new System.Drawing.Size(1162, 443);
+            this.pnlImages.TabIndex = 4;
+            this.pnlImages.Visible = false;
             // 
-            // guna2Button1
+            // label1
             // 
-            this.guna2Button1.BackColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.BorderRadius = 10;
-            this.guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.guna2Button1.FillColor = System.Drawing.Color.MediumVioletRed;
-            this.guna2Button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F);
-            this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.Location = new System.Drawing.Point(446, 595);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.Size = new System.Drawing.Size(170, 54);
-            this.guna2Button1.TabIndex = 3;
-            this.guna2Button1.Text = "Send";
-            this.guna2Button1.Click += new System.EventHandler(this.btnSend_Click);
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.MediumVioletRed;
+            this.label1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label1.Location = new System.Drawing.Point(382, 98);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(404, 26);
+            this.label1.TabIndex = 14;
+            this.label1.Text = "Check the boxes in the appropriate order";
+            this.label1.Visible = false;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.White;
+            this.pictureBox1.Location = new System.Drawing.Point(227, 23);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(635, 302);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1162, 721);
+            this.ClientSize = new System.Drawing.Size(1162, 765);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.guna2Button1);
             this.Controls.Add(this.pnlImages);
             this.Controls.Add(this.guna2ProgressBar1);
@@ -242,7 +258,9 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.pnlImages.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -255,12 +273,13 @@
         private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Timer timer2;
         private Guna.UI2.WinForms.Guna2ProgressBar guna2ProgressBar1;
-        private System.Windows.Forms.Button btnImage;
-        private System.Windows.Forms.Panel pnlImages;
-        private Guna.UI2.WinForms.Guna2Button BtnNo;
-        private Guna.UI2.WinForms.Guna2Button btnYes;
         private System.Windows.Forms.ImageList imageList1;
         private Guna.UI2.WinForms.Guna2Button guna2Button1;
+        private Guna.UI2.WinForms.Guna2Button btnYes;
+        private Guna.UI2.WinForms.Guna2Button BtnNo;
+        private System.Windows.Forms.Panel pnlImages;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 
