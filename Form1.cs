@@ -274,6 +274,7 @@ namespace P___G_Grid_Game
 
 
         }
+
         void selectRandomImage()
         {
 
@@ -282,6 +283,7 @@ namespace P___G_Grid_Game
                 byte imageIndex = (byte)Random(0, imageList1.Images.Count);
                 pictureBox1.Image = imageList1.Images[imageIndex];
                 imageList1.Images.RemoveAt(imageIndex);
+               // MessageBox.Show(imageList1.Images.Keys[imageIndex]);
             }
             else
             {
@@ -294,8 +296,6 @@ namespace P___G_Grid_Game
 
 
         //Rasgele seçme işlemi bittiğinde yani kullanıcını seçme vasılına geçtiğinde bu ayarlar yapılacak
-
-
 
         private void timer2_Tick(object sender, EventArgs e)
         {
@@ -322,19 +322,13 @@ namespace P___G_Grid_Game
             //Timer1 durduğu için image unselect erken duruyor. Bu yüzden burada bu fonksyion çağırdık. Bu fonksiyonu commant out yapınca istediğimi anlarsın.
             unselectBoxes();
             timer1.Start();
-            if (pictureBox1.Image.)
-            {
 
-            }
+         
 
         }
 
 
         //_______________________________________________
-
-        //Adım adım gidelim. 
-        //1) Önce seçilen box'lar ile sonradan seçilen box'lar uyuşuyor mu kontol edeim.
-        //RUn esnasında seçilenin tag'i A sonradan tahmin için seçilnelerin TAG'ı B olabilir
 
         private void btnSend_Click(object sender, EventArgs e)
         {
